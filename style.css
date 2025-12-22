@@ -1,0 +1,121 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bulb-dim: clamp(100px, 20vw, 180px);
+  --wire-w: clamp(4px, 0.5vw, 8px);
+  --wire-h: clamp(100px, 25vh, 300px);
+  --glow-color: #fff;
+}
+
+body {
+  min-height: 100vh;
+  background: #0a0a0a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: sans-serif;
+}
+
+.scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.lamp-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.wire {
+  width: var(--wire-w);
+  height: var(--wire-h);
+  background: linear-gradient(to right, #222, #444, #222);
+  border-radius: 2px;
+}
+
+.bulb-holder {
+  width: calc(var(--bulb-dim) * 0.4);
+  height: calc(var(--bulb-dim) * 0.2);
+  background: #333;
+  margin-top: -2px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(to right, #111, #555, #111);
+  z-index: 2;
+}
+
+.bulb {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--bulb-dim);
+  height: var(--bulb-dim);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 50%;
+  margin-top: -10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  transition: all 0.4s ease-in-out;
+  z-index: 1;
+}
+
+.bulb p {
+  font-weight: 700;
+  color: green;
+}
+
+.switch {
+  position: absolute;
+  width: 10rem;
+  height: 10rem;
+  top: 55%;
+  cursor: pointer;
+  appearance: none;
+  z-index: 10;
+}
+
+.switch:checked ~ .lamp-group .bulb {
+  background: var(--glow-color);
+  box-shadow: 0 0 60px var(--glow-color), 0 0 120px var(--glow-color),
+    0 0 200px rgba(255, 215, 0, 0.4);
+  border: 1px solid var(--glow-color);
+}
+
+.filament {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30%;
+  height: 20%;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50% 50% 0 0;
+  border-bottom: none;
+}
+
+.switch:checked ~ .lamp-group .bulb .filament {
+  border-color: #000;
+}
+
+@media (max-width: 850px) and (orientation: portrait) {
+  .switch {
+    top: 70%;
+  }
+}
+
+@media (max-width: 450px) and (orientation: portrait) {
+  .switch {
+    width: 6rem;
+    height: 6rem;
+    top: 72%;
+  }
+}
