@@ -5,28 +5,33 @@
 }
 
 :root {
-  --bulb-dim: clamp(100px, 20vw, 180px);
-  --wire-w: clamp(4px, 0.5vw, 8px);
-  --wire-h: clamp(100px, 25vh, 300px);
-  --glow-color: #fff;
+  --bulb-dim: clamp(120px, 18vw, 170px);
+  --glow-color: #ffd700;
+  --glow-core: #ffffff;
 }
 
 body {
   min-height: 100vh;
-  background: #0a0a0a;
+  background: #050508;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   overflow: hidden;
-  font-family: sans-serif;
+  font-family: system-ui, -apple-system, sans-serif;
+  transition: background 0.4s ease;
+}
+
+#light-toggle:checked ~ body,
+body:has(#light-toggle:checked) {
+  background: #0c0e17;
 }
 
 .scene {
   position: relative;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
 }
 
 .lamp-group {
@@ -36,86 +41,160 @@ body {
   position: relative;
 }
 
-.wire {
-  width: var(--wire-w);
-  height: var(--wire-h);
-  background: linear-gradient(to right, #222, #444, #222);
-  border-radius: 2px;
+.bulb-wire {
+  width: clamp(3px, 0.4vw, 5px);
+  height: clamp(100px, 22vh, 220px);
+  background: linear-gradient(to right, #111, #444, #111);
 }
 
 .bulb-holder {
-  width: calc(var(--bulb-dim) * 0.4);
-  height: calc(var(--bulb-dim) * 0.2);
-  background: #333;
-  margin-top: -2px;
-  border-radius: 4px 4px 2px 2px;
-  background: linear-gradient(to right, #111, #555, #111);
-  z-index: 2;
+  position: relative;
+  width: calc(var(--bulb-dim) * 0.42);
+  height: calc(var(--bulb-dim) * 0.28);
+  background: linear-gradient(180deg, #555 0%, #222 50%, #111 100%);
+  border-radius: 6px 6px 4px 4px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+  z-index: 3;
+}
+
+.bulb-holder::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #666;
 }
 
 .bulb {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  position: relative;
   width: var(--bulb-dim);
   height: var(--bulb-dim);
   background: rgba(255, 255, 255, 0.03);
   border-radius: 50%;
   margin-top: -10px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  position: relative;
-  transition: all 0.4s ease-in-out;
-  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(1px);
+  z-index: 2;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.04);
 }
 
-.bulb p {
-  font-weight: 700;
-  color: green;
-}
-
-.switch {
+.glass-reflection {
   position: absolute;
-  width: 10rem;
-  height: 10rem;
-  top: 55%;
-  cursor: pointer;
-  appearance: none;
-  z-index: 10;
-}
-
-.switch:checked ~ .lamp-group .bulb {
-  background: var(--glow-color);
-  box-shadow: 0 0 60px var(--glow-color), 0 0 120px var(--glow-color),
-    0 0 200px rgba(255, 215, 0, 0.4);
-  border: 1px solid var(--glow-color);
+  top: 15%;
+  left: 18%;
+  width: 28%;
+  height: 32%;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  transform: rotate(-30deg);
+  pointer-events: none;
 }
 
 .filament {
   position: absolute;
-  top: 20%;
+  top: 25%;
   left: 50%;
   transform: translateX(-50%);
-  width: 30%;
-  height: 20%;
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  border-radius: 50% 50% 0 0;
+  width: 24%;
+  height: 25%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
   border-bottom: none;
+  border-radius: 50% 50% 0 0;
+  transition: all 0.3s ease;
 }
 
-.switch:checked ~ .lamp-group .bulb .filament {
-  border-color: #000;
+.filament::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.25);
 }
 
-@media (max-width: 850px) and (orientation: portrait) {
-  .switch {
-    top: 70%;
-  }
+.pull-chain {
+  position: absolute;
+  top: 0;
+  left: calc(50% + var(--bulb-dim) * 0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  z-index: 4;
+  transform-origin: top center;
+  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-@media (max-width: 450px) and (orientation: portrait) {
-  .switch {
-    width: 6rem;
-    height: 6rem;
-    top: 72%;
+.pull-chain:hover {
+  transform: translateY(2px);
+}
+
+.pull-chain:active {
+  transform: translateY(22px);
+}
+
+.chain-line {
+  width: 3px;
+  height: clamp(140px, 30vh, 260px);
+  background: repeating-linear-gradient(
+    to bottom,
+    #ccc 0px,
+    #ccc 3px,
+    transparent 3px,
+    transparent 7px
+  );
+  border-radius: 2px;
+}
+
+.chain-handle {
+  width: 12px;
+  height: 18px;
+  background: linear-gradient(180deg, #d4af37 0%, #7a6316 100%);
+  border-radius: 50% 50% 6px 6px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+#light-toggle:checked ~ .scene .bulb {
+  background: var(--glow-core);
+  border-color: #ffffff;
+  box-shadow: 
+    0 0 30px var(--glow-core),
+    0 0 70px var(--glow-color),
+    0 0 130px var(--glow-color),
+    0 0 190px var(--glow-color);
+}
+
+#light-toggle:checked ~ .scene .filament {
+  border-color: #ff3300;
+  box-shadow: 0 0 12px #ff3300;
+}
+
+#light-toggle:checked ~ .scene .pull-chain .chain-handle {
+  background: linear-gradient(180deg, #fff 0%, #ffd700 100%);
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+.room-glow {
+  position: absolute;
+  top: 18vh;
+  width: clamp(350px, 70vw, 850px);
+  height: clamp(350px, 70vw, 850px);
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.18) 0%, transparent 68%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+#light-toggle:checked ~ .scene .room-glow {
+  opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .pull-chain {
+    left: calc(50% + var(--bulb-dim) * 0.55);
   }
 }

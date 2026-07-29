@@ -3,21 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bulb</title>
+    <title>Realistic Interactive Hanging Lamp</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="scene">
-      <input type="checkbox" class="switch" title="Click to toggle light" />
+    <input type="checkbox" id="light-toggle" hidden />
 
+    <div class="scene">
       <div class="lamp-group">
-        <div class="wire"></div>
+        <div class="wire bulb-wire"></div>
+
         <div class="bulb-holder"></div>
+
         <div class="bulb">
-          <p>Click Here</p>
+          <div class="glass-reflection"></div>
           <div class="filament"></div>
         </div>
       </div>
+
+      <label for="light-toggle" class="pull-chain" title="Pull to toggle light">
+        <div class="chain-line"></div>
+        <div class="chain-handle"></div>
+      </label>
+
+      <div class="room-glow"></div>
     </div>
   </body>
 </html>
