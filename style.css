@@ -193,6 +193,61 @@ body:has(#light-toggle:checked) {
   opacity: 1;
 }
 
+
+/* Bulb — Copyright Footer */
+.bulb-copyright {
+  position: fixed;
+  bottom: 18px;
+  left: 0;
+  width: 100%;
+  padding: 0 14px;
+  box-sizing: border-box;
+  text-align: center;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.bulb-copyright p {
+  margin: 0;
+  color: #a4a4b4;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: 0.2px;
+}
+
+.bulb-copyright a {
+  color: #ffd700;
+  font-weight: 600;
+  text-decoration: none;
+  pointer-events: auto;
+  transition: color 0.3s ease;
+}
+
+.bulb-copyright a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.bulb-copyright a:focus-visible {
+  outline: 2px solid #ffd700;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+@media (max-width: 480px) {
+  .bulb-copyright {
+    bottom: 12px;
+    padding: 0 10px;
+  }
+
+  .bulb-copyright p {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+}
+
+
 @media (max-width: 600px) {
   .pull-chain {
     left: calc(50% + var(--bulb-dim) * 0.55);
